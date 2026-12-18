@@ -1,0 +1,6 @@
+interface:
+  display_name: "美橙互联·AI管家"
+  short_description: "通过美橙开放 API 查询与管理域名、解析、主机及云资源"
+  default_prompt: "使用 $cndns-resource-skill 查询域名 example.com 的解析记录，并先核对接口参数。"
+policy:
+  allow_implicit_invocation: true

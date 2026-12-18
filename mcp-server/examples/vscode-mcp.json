@@ -1,0 +1,12 @@
+{
+  "servers": {
+    "cndns-resource-mcp": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "bin/cndns-resource-mcp.mjs"
+      ],
+      "env": {}
+    }
+  }
+}

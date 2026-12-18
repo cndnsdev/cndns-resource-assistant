@@ -1,0 +1,46 @@
+{
+  "name": "cndns-resource-mcp",
+  "version": "1.0.0",
+  "description": "CNDNS Resource Assistant MCP server for the Meicheng (CNDNS) Open API catalog with secure checksum authentication.",
+  "type": "module",
+  "bin": {
+    "cndns-resource-mcp": "./bin/cndns-resource-mcp.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "data",
+    "scripts",
+    "examples",
+    "test",
+    "install.ps1",
+    "install.sh",
+    "mcp-config.example.json",
+    "README.md"
+  ],
+  "scripts": {
+    "start": "node ./bin/cndns-resource-mcp.mjs",
+    "test": "node --test ./test/*.test.mjs",
+    "refresh-catalog": "node ./scripts/refresh-catalog.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "cndns",
+    "meicheng",
+    "open-api",
+    "ai-assistant"
+  ],
+  "homepage": "https://github.com/cndnsdev/cndns-resource-assistant#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cndnsdev/cndns-resource-assistant.git"
+  },
+  "bugs": {
+    "url": "https://github.com/cndnsdev/cndns-resource-assistant/issues"
+  },
+  "author": "美橙互联（CNDNS）",
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED"
+}

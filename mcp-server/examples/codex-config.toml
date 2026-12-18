@@ -1,0 +1,10 @@
+[mcp_servers.cndns-resource-mcp]
+command = "node"
+args = ["bin/cndns-resource-mcp.mjs"]
+startup_timeout_sec = 20
+tool_timeout_sec = 120
+
+[mcp_servers.cndns-resource-mcp.env]
+CNDNS_RESOURCE_USERNAME = ""
+CNDNS_RESOURCE_API_PASSWORD = ""
+CNDNS_RESOURCE_EMAIL = ""
