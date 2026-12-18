@@ -1,0 +1,1373 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>美橙互联·AI管家（CNDNS Resource Assistant）｜项目文档与下载</title>
+  <meta name="description" content="美橙互联·AI管家（CNDNS Resource Assistant）是面向 AI 智能体的美橙互联开放平台资源调用项目，提供独立的 CNDNS Resource Skill 与 CNDNS Resource MCP，支持 361 条接口文档、26 个分类和 359 个可调用端点的发现、鉴权、安全调用与整包下载。">
+  <meta name="keywords" content="美橙互联,CNDNS,AI管家,CNDNS Resource Assistant,Resource Skill,Resource MCP,MCP,Skill,开放平台,API,域名,DNS解析,云服务器,SSL,CDN,企业邮局,数据库">
+  <meta name="author" content="美橙互联（CNDNS）">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#0969da">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="美橙互联·AI管家（CNDNS Resource Assistant）">
+  <meta property="og:description" content="面向 AI 智能体的美橙互联开放平台资源调用项目，提供独立 Skill、MCP 服务、完整接口目录及 GitHub ZIP 整包下载。">
+  <meta property="og:url" content="https://github.com/cndnsdev/cndns-resource-assistant">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="美橙互联·AI管家（CNDNS Resource Assistant）">
+  <meta name="twitter:description" content="独立 Skill + MCP，安全调用美橙互联开放平台 API。">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #ffffff;
+      --bg-subtle: #f6f8fa;
+      --bg-elevated: #ffffff;
+      --text: #1f2328;
+      --muted: #59636e;
+      --border: #d0d7de;
+      --border-muted: #d8dee4;
+      --accent: #0969da;
+      --accent-hover: #0550ae;
+      --accent-soft: #ddf4ff;
+      --success: #1a7f37;
+      --success-soft: #dafbe1;
+      --warning: #9a6700;
+      --warning-soft: #fff8c5;
+      --danger: #cf222e;
+      --danger-soft: #ffebe9;
+      --purple: #8250df;
+      --purple-soft: #fbefff;
+      --code-bg: #f6f8fa;
+      --shadow: 0 8px 24px rgba(140, 149, 159, 0.18);
+      --radius: 12px;
+      --sidebar-width: 292px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC",
+        "Microsoft YaHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+        "Liberation Mono", monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d1117;
+        --bg-subtle: #161b22;
+        --bg-elevated: #161b22;
+        --text: #e6edf3;
+        --muted: #8b949e;
+        --border: #30363d;
+        --border-muted: #21262d;
+        --accent: #58a6ff;
+        --accent-hover: #79c0ff;
+        --accent-soft: #121d2f;
+        --success: #3fb950;
+        --success-soft: #12261a;
+        --warning: #d29922;
+        --warning-soft: #2b2111;
+        --danger: #f85149;
+        --danger-soft: #311414;
+        --purple: #bc8cff;
+        --purple-soft: #251b35;
+        --code-bg: #161b22;
+        --shadow: 0 8px 24px rgba(1, 4, 9, 0.55);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 24px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    code {
+      padding: 0.16em 0.38em;
+      border-radius: 5px;
+      background: var(--code-bg);
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      overflow-wrap: anywhere;
+    }
+
+    pre {
+      margin: 0;
+      overflow: auto;
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      line-height: 1.6;
+      tab-size: 2;
+    }
+
+    pre code {
+      padding: 0;
+      background: transparent;
+      font-size: inherit;
+      overflow-wrap: normal;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      align-self: start;
+      height: 100vh;
+      overflow-y: auto;
+      padding: 24px 18px 32px;
+      border-right: 1px solid var(--border);
+      background: var(--bg-subtle);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 8px 18px;
+      color: var(--text);
+    }
+
+    .brand:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 40px;
+      height: 40px;
+      flex: 0 0 40px;
+      place-items: center;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #0969da, #8250df);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 800;
+      box-shadow: 0 6px 16px rgba(9, 105, 218, 0.25);
+    }
+
+    .brand strong {
+      display: block;
+      font-size: 0.96rem;
+      line-height: 1.3;
+    }
+
+    .brand small {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 0.73rem;
+    }
+
+    .side-download {
+      display: block;
+      margin: 0 8px 18px;
+      padding: 10px 14px;
+      border-radius: 9px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(9, 105, 218, 0.22);
+    }
+
+    .side-download:hover {
+      background: var(--accent-hover);
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .nav-title {
+      margin: 20px 8px 7px;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .sidebar nav {
+      display: grid;
+      gap: 2px;
+    }
+
+    .sidebar nav a {
+      display: block;
+      padding: 6px 9px;
+      border-radius: 6px;
+      color: var(--text);
+      font-size: 0.88rem;
+      line-height: 1.35;
+    }
+
+    .sidebar nav a:hover {
+      background: var(--border-muted);
+      text-decoration: none;
+    }
+
+    .main {
+      min-width: 0;
+      width: 100%;
+      max-width: 1180px;
+      padding: 42px clamp(24px, 5vw, 72px) 80px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(28px, 5vw, 52px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 92% 10%, rgba(130, 80, 223, 0.15), transparent 32%),
+        radial-gradient(circle at 12% 92%, rgba(9, 105, 218, 0.14), transparent 34%),
+        var(--bg-elevated);
+      box-shadow: var(--shadow);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 14px;
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .eyebrow::before {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+      content: "";
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      line-height: 1.14;
+      letter-spacing: -0.035em;
+    }
+
+    .hero-en {
+      display: block;
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: clamp(1rem, 2vw, 1.34rem);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .lead {
+      max-width: 780px;
+      margin: 20px 0 0;
+      color: var(--muted);
+      font-size: 1.04rem;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 22px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 26px;
+      padding: 3px 9px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 700;
+    }
+
+    .badge.blue {
+      border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .badge.purple {
+      border-color: color-mix(in srgb, var(--purple) 45%, var(--border));
+      background: var(--purple-soft);
+      color: var(--purple);
+    }
+
+    .badge.success {
+      border-color: color-mix(in srgb, var(--success) 45%, var(--border));
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .button:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .button.primary {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .button.primary:hover {
+      border-color: var(--accent-hover);
+      background: var(--accent-hover);
+      color: #fff;
+    }
+
+    section {
+      margin-top: 52px;
+      scroll-margin-top: 24px;
+    }
+
+    h2 {
+      margin: 0 0 18px;
+      padding-bottom: 9px;
+      border-bottom: 1px solid var(--border-muted);
+      font-size: 1.72rem;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+
+    h3 {
+      margin: 28px 0 11px;
+      font-size: 1.18rem;
+      line-height: 1.4;
+    }
+
+    p {
+      margin: 10px 0;
+    }
+
+    ul,
+    ol {
+      margin: 12px 0;
+      padding-left: 1.55rem;
+    }
+
+    li + li {
+      margin-top: 5px;
+    }
+
+    .callout {
+      margin: 18px 0;
+      padding: 14px 17px;
+      border-left: 4px solid;
+      border-radius: 8px;
+      background: var(--bg-subtle);
+    }
+
+    .callout strong {
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .callout.important {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .callout.warning {
+      border-color: var(--warning);
+      background: var(--warning-soft);
+    }
+
+    .callout.caution {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .callout.note {
+      border-color: var(--purple);
+      background: var(--purple-soft);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 18px 0;
+    }
+
+    .grid.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .card {
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg-elevated);
+    }
+
+    .card h3 {
+      margin: 0 0 7px;
+      font-size: 1.02rem;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .stat {
+      padding: 18px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg-subtle);
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--accent);
+      font-size: 1.72rem;
+      line-height: 1.15;
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .table-wrap {
+      margin: 16px 0;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.93rem;
+    }
+
+    th,
+    td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border-muted);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--bg-subtle);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    tbody tr:hover {
+      background: color-mix(in srgb, var(--bg-subtle) 65%, transparent);
+    }
+
+    .code-block {
+      position: relative;
+      margin: 14px 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--code-bg);
+    }
+
+    .code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 38px;
+      padding: 5px 8px 5px 13px;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .copy-button {
+      padding: 3px 8px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg-elevated);
+      color: var(--muted);
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .copy-button:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .code-block pre {
+      padding: 15px 16px 17px;
+    }
+
+    details {
+      margin: 10px 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg-elevated);
+    }
+
+    summary {
+      padding: 13px 16px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    details > div {
+      padding: 0 16px 15px;
+      color: var(--muted);
+    }
+
+    .download-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 24px;
+      padding: clamp(22px, 4vw, 34px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background:
+        linear-gradient(135deg, var(--accent-soft), var(--purple-soft)),
+        var(--bg-elevated);
+      box-shadow: var(--shadow);
+    }
+
+    .download-panel h2 {
+      margin: 0 0 8px;
+      padding: 0;
+      border: 0;
+    }
+
+    .download-panel p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .download-panel .actions {
+      margin: 0;
+      flex-direction: column;
+      min-width: 205px;
+    }
+
+    .tree {
+      padding: 17px 18px;
+    }
+
+    .footer {
+      margin-top: 62px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      margin-bottom: 12px;
+    }
+
+    .top-link {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      background: var(--bg-elevated);
+      color: var(--text);
+      box-shadow: var(--shadow);
+      font-weight: 800;
+    }
+
+    .top-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    @media (max-width: 980px) {
+      .layout {
+        display: block;
+      }
+
+      .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+        padding: 16px 18px;
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .sidebar nav {
+        display: flex;
+        gap: 5px;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+
+      .sidebar nav a {
+        flex: 0 0 auto;
+        white-space: nowrap;
+      }
+
+      .nav-title {
+        display: none;
+      }
+
+      .side-download {
+        display: none;
+      }
+
+      .main {
+        padding-top: 28px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .grid,
+      .grid.three,
+      .download-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .download-panel .actions {
+        min-width: 0;
+      }
+
+      .hero {
+        padding: 25px 20px;
+        border-radius: 14px;
+      }
+
+      h2 {
+        font-size: 1.46rem;
+      }
+    }
+
+    @media print {
+      .sidebar,
+      .top-link,
+      .copy-button,
+      .actions {
+        display: none !important;
+      }
+
+      .layout {
+        display: block;
+      }
+
+      .main {
+        max-width: none;
+        padding: 0;
+      }
+
+      .hero,
+      .download-panel {
+        box-shadow: none;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: underline;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <div class="layout">
+    <aside class="sidebar" aria-label="文档导航">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">C</span>
+        <span>
+          <strong>美橙互联·AI管家</strong>
+          <small>CNDNS Resource Assistant</small>
+        </span>
+      </a>
+      <a class="side-download" href="https://github.com/cndnsdev/cndns-resource-assistant/archive/refs/heads/main.zip">下载完整项目 ZIP</a>
+      <div class="nav-title">项目文档</div>
+      <nav>
+        <a href="#overview">项目概览</a>
+        <a href="#cndns">关于美橙互联</a>
+        <a href="#features">功能用途</a>
+        <a href="#requirements">使用前准备</a>
+        <a href="#structure">仓库结构</a>
+        <a href="#download">整包下载</a>
+        <a href="#skill">安装 Skill</a>
+        <a href="#mcp">安装 MCP</a>
+        <a href="#tools">MCP 工具</a>
+        <a href="#examples">使用示例</a>
+        <a href="#security">鉴权与安全</a>
+        <a href="#catalog">接口目录</a>
+        <a href="#environment">环境变量</a>
+        <a href="#faq">常见问题</a>
+        <a href="#license">许可证与声明</a>
+      </nav>
+      <div class="nav-title">相关链接</div>
+      <nav>
+        <a href="README.md">README 源文档</a>
+        <a href="LICENSE">Apache-2.0 许可证</a>
+        <a href="NOTICE">NOTICE 归属声明</a>
+        <a href="https://www.cndns.com">美橙互联官网</a>
+        <a href="https://open.cndns.com">开放平台</a>
+        <a href="https://github.com/cndnsdev/cndns-resource-assistant">GitHub 仓库</a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="hero">
+        <span class="eyebrow">AI 自动生成与发布管理</span>
+        <h1>
+          美橙互联·AI管家
+          <span class="hero-en">CNDNS Resource Assistant</span>
+        </h1>
+        <p class="lead">
+          面向 AI 智能体的美橙互联开放平台资源调用项目。项目提供两个相互独立、可单独安装的交付物：
+          <strong>CNDNS Resource Skill</strong> 与 <strong>CNDNS Resource MCP</strong>，用于发现、查询并安全调用美橙互联开放平台 API。
+        </p>
+        <div class="badges" aria-label="项目属性">
+          <span class="badge blue">project: cndns-resource-assistant</span>
+          <span class="badge">Node.js &gt;= 18</span>
+          <span class="badge purple">MCP stdio</span>
+          <span class="badge success">Apache-2.0</span>
+        </div>
+        <div class="actions">
+          <a class="button primary" href="https://github.com/cndnsdev/cndns-resource-assistant/archive/refs/heads/main.zip">下载完整项目 ZIP</a>
+          <a class="button" href="https://github.com/cndnsdev/cndns-resource-assistant">查看 GitHub 仓库</a>
+          <a class="button" href="#skill">安装与使用</a>
+        </div>
+      </header>
+
+      <div class="callout important">
+        <strong>重要声明</strong>
+        本项目所有任务均由 AI 自动生成或发布管理。如有与实际业务、官方规则、产品状态、接口参数或返回结果存在出入的地方，均由美橙互联官方拥有解释权，并以美橙互联官网及开放平台的正式信息为准。
+      </div>
+
+      <div class="callout warning">
+        <strong>开放平台准入提示</strong>
+        目前美橙互联开放平台仅针对非直接客户等级的用户使用，后续将根据实际情况逐步开放所有用户的使用。实际开放范围、准入资格和服务能力以美橙互联官方说明为准。
+      </div>
+
+      <section id="overview">
+        <h2>项目概览</h2>
+        <div class="table-wrap">
+          <table>
+            <tbody>
+              <tr><th>项目 ID</th><td><code>cndns-resource-assistant</code></td></tr>
+              <tr><th>中文名称</th><td>美橙互联·AI管家</td></tr>
+              <tr><th>英文名称</th><td>CNDNS Resource Assistant</td></tr>
+              <tr><th>Skill 名称 / 安装 ID</th><td><code>cndns-resource-skill</code></td></tr>
+              <tr><th>MCP 名称 / 安装 ID</th><td><code>cndns-resource-mcp</code></td></tr>
+              <tr><th>项目开发者</th><td>美橙互联（CNDNS）</td></tr>
+              <tr><th>GitHub 仓库</th><td><a href="https://github.com/cndnsdev/cndns-resource-assistant">cndnsdev/cndns-resource-assistant</a></td></tr>
+              <tr><th>许可证</th><td><a href="LICENSE">Apache License 2.0</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid three">
+          <div class="stat"><strong>361</strong><span>接口文档</span></div>
+          <div class="stat"><strong>26</strong><span>产品分类</span></div>
+          <div class="stat"><strong>359</strong><span>可调用端点</span></div>
+        </div>
+
+        <p>
+          项目将美橙互联开放平台文档整理为可直接供 Skill 和 MCP 客户端使用的离线目录与调用服务。
+          Skill 与 MCP 各自包含完整目录，功能等价且互不依赖，可以分别安装，也可以同时使用。
+        </p>
+      </section>
+
+      <section id="cndns">
+        <h2>关于美橙互联</h2>
+        <p>
+          美橙互联（CNDNS）通过官方网站提供互联网基础产品与云服务。美橙互联开放平台
+          <a href="https://open.cndns.com">https://open.cndns.com</a>
+          提供 API 文档，覆盖域名、DNS 解析、虚拟主机、建站服务、企业邮局、数据库、云服务器、SSL、CDN、短信与 EDM 等产品能力。
+        </p>
+        <p>本项目只是对开放平台公开接口文档的智能体适配层，不替代美橙互联官网、控制台、API 管理处或官方客户服务。</p>
+        <div class="grid three">
+          <div class="card">
+            <h3>官方网站</h3>
+            <p><a href="https://www.cndns.com">www.cndns.com</a></p>
+          </div>
+          <div class="card">
+            <h3>开放平台</h3>
+            <p><a href="https://open.cndns.com">open.cndns.com</a></p>
+          </div>
+          <div class="card">
+            <h3>GitHub 项目</h3>
+            <p><a href="https://github.com/cndnsdev/cndns-resource-assistant">cndnsdev/cndns-resource-assistant</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="features">
+        <h2>功能用途</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>能力</th><th>说明</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>接口发现</td><td>按中文、英文关键词或产品分类搜索 361 条接口文档</td></tr>
+              <tr><td>参数核对</td><td>查看请求参数、必填提示、条件说明、返回码、请求示例、响应示例和备注</td></tr>
+              <tr><td>完整资源目录</td><td>覆盖 26 个分类、359 个可调用端点</td></tr>
+              <tr><td>自动鉴权</td><td>按美橙规则生成 <code>otime</code> 与 <code>checksum</code>，默认通过 POST 表单提交</td></tr>
+              <tr><td>按需询问凭据</td><td>缺少凭据时通过 MCP <code>elicitation</code> 或标准化 <code>AUTH_REQUIRED</code> 响应询问使用者</td></tr>
+              <tr><td>安全调用</td><td>仅允许调用离线目录中的 endpoint，不跟随重定向</td></tr>
+              <tr><td>写入保护</td><td>新增、修改、删除、购买、续费、升级、重启、改密等操作必须获得使用者明确确认</td></tr>
+              <tr><td>双形态交付</td><td>Skill 可不依赖 MCP 独立运行；MCP 也可不依赖 Skill 独立运行</td></tr>
+              <tr><td>目录更新</td><td>提供脚本重新抓取并生成接口目录</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>典型场景</h3>
+        <ul>
+          <li>查询域名信息、DNS 服务器和解析记录；</li>
+          <li>管理域名解析、联系人、域名转入和实名资料；</li>
+          <li>查询虚拟主机、数据库、企业邮局、CDN、云主机等产品；</li>
+          <li>查询价格、订单、续费、升级、状态和日志；</li>
+          <li>在用户明确确认后执行解析变更、产品续费、升级、重启或删除等操作；</li>
+          <li>为第三方智能体提供统一的美橙互联开放平台工具能力。</li>
+        </ul>
+      </section>
+
+      <section id="requirements">
+        <h2>使用前准备</h2>
+        <div class="callout warning">
+          <strong>请先完成美橙开放平台配置</strong>
+          使用 Skill 或 MCP 调用鉴权接口前，需要具备以下信息与权限。
+        </div>
+        <ol>
+          <li>已在美橙互联官网注册用户；</li>
+          <li>已在 API 管理处配置允许调用接口的授权 IP 地址；</li>
+          <li>已获得并配置接口认证密码；</li>
+          <li>已确认与美橙账号关联的用户邮箱信息。</li>
+        </ol>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>信息</th><th>环境变量</th><th>说明</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>API 用户名</td>
+                <td><code>CNDNS_RESOURCE_USERNAME</code></td>
+                <td>美橙注册账号或 API 管理处显示的账号</td>
+              </tr>
+              <tr>
+                <td>API 认证密码</td>
+                <td><code>CNDNS_RESOURCE_API_PASSWORD</code></td>
+                <td>API 管理处设置的接口密码，<strong>不是网站登录密码</strong></td>
+              </tr>
+              <tr>
+                <td>用户邮箱</td>
+                <td><code>CNDNS_RESOURCE_EMAIL</code></td>
+                <td>美橙账号中配置并用于 API 校验的邮箱</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>校验串规则</h3>
+        <div class="code-block">
+          <div class="code-head"><span>text</span><button class="copy-button" type="button">复制</button></div>
+          <pre><code>checksum = md5(username + md5(apiPassword) + otime + email)</code></pre>
+        </div>
+        <ul>
+          <li><code>otime</code> 为 17 位北京时间：<code>yyyyMMddHHmmssSSS</code>；</li>
+          <li><code>md5</code> 结果为小写十六进制；</li>
+          <li>项目会在每次请求前重新生成 <code>otime</code> 和 <code>checksum</code>；</li>
+          <li>调用方公网出口 IP 必须位于美橙 API 管理处配置的白名单中。</li>
+        </ul>
+        <div class="callout note">
+          <strong>凭据保护</strong>
+          Skill 与 MCP 均不会内置任何真实凭据。MCP 运行期询问到的凭据只保存在当前进程内存中；如通过客户端
+          <code>env</code> 配置凭据，该持久化行为由对应客户端负责。
+        </div>
+
+        <h3>环境要求</h3>
+        <ul>
+          <li>Node.js 18 或更高版本；</li>
+          <li>支持 <code>SKILL.md</code> 的智能体客户端，或支持 stdio MCP 的客户端；</li>
+          <li>能够访问 <code>https://api.cndns.com</code> 及开放平台文档站；</li>
+          <li>已开通并获授权的美橙互联开放平台 API 账号。</li>
+        </ul>
+        <p>本项目无第三方 npm 运行依赖。</p>
+      </section>
+
+      <section id="structure">
+        <h2>仓库结构</h2>
+        <div class="code-block">
+          <div class="code-head"><span>text</span><button class="copy-button" type="button">复制</button></div>
+          <pre class="tree"><code>cndns-resource-assistant/
+├─ index.html                      # 静态项目文档与整包下载页
+├─ README.md
+├─ LICENSE                         # Apache License 2.0
+├─ NOTICE                          # 项目归属与商标边界声明
+├─ install-skill.ps1                # Windows Skill 安装脚本
+├─ install-skill.sh                 # Linux / macOS Skill 安装脚本
+├─ skill/
+│  └─ cndns-resource-skill/         # 独立 Skill
+│     ├─ SKILL.md
+│     ├─ LICENSE
+│     ├─ NOTICE
+│     ├─ agents/openai.yaml
+│     ├─ scripts/cndns_resource_skill.mjs
+│     └─ references/
+│        ├─ api-catalog.json
+│        ├─ authentication.md
+│        └─ operations.md
+└─ mcp-server/                      # 独立 npm 包 cndns-resource-mcp
+   ├─ package.json
+   ├─ README.md
+   ├─ LICENSE
+   ├─ NOTICE
+   ├─ install.ps1
+   ├─ install.sh
+   ├─ mcp-config.example.json
+   ├─ bin/cndns-resource-mcp.mjs
+   ├─ src/
+   ├─ data/api-catalog.json
+   ├─ examples/
+   ├─ scripts/refresh-catalog.mjs
+   └─ test/mcp.test.mjs</code></pre>
+        </div>
+        <p><code>skill/cndns-resource-skill</code> 与 <code>mcp-server</code> 均包含自己的完整接口目录，不互相依赖。</p>
+      </section>
+
+      <section id="download">
+        <div class="download-panel">
+          <div>
+            <h2>下载完整项目</h2>
+            <p>
+              通过 GitHub 下载 <code>main</code> 分支最新版本的完整 ZIP 包，内容包含 Skill、MCP 服务、接口目录、安装脚本、测试、许可证与全部文档。
+            </p>
+          </div>
+          <div class="actions">
+            <a class="button primary" href="https://github.com/cndnsdev/cndns-resource-assistant/archive/refs/heads/main.zip">下载 main.zip</a>
+            <a class="button" href="https://github.com/cndnsdev/cndns-resource-assistant">访问 GitHub 仓库</a>
+          </div>
+        </div>
+        <div class="callout note">
+          <strong>下载说明</strong>
+          下载地址为 GitHub 官方分支归档地址：
+          <code>https://github.com/cndnsdev/cndns-resource-assistant/archive/refs/heads/main.zip</code>。
+          当前仓库为私有仓库，访问与下载需要先登录 GitHub 并获得该仓库的访问权限。
+        </div>
+      </section>
+
+      <section id="skill">
+        <h2>安装和使用 Skill</h2>
+        <p>
+          Skill 名称与安装 ID 为 <code>cndns-resource-skill</code>。安装时可使用项目提供的脚本，也可以手动复制整个目录。
+        </p>
+
+        <h3>Windows PowerShell</h3>
+        <div class="code-block">
+          <div class="code-head"><span>PowerShell</span><button class="copy-button" type="button">复制</button></div>
+          <pre><code>powershell -ExecutionPolicy Bypass -File ".\install-skill.ps1" `
+  -TargetDir "$env:USERPROFILE\.codex\skills\cndns-resource-skill"</code></pre>
+        </div>
+        <p><code>-TargetDir</code> 必须是以 <code>cndns-resource-skill</code> 结尾的精确 Skill 目录。其他支持 <code>SKILL.md</code> 的客户端，只需把目标指向对应技能目录。</p>
+
+        <h3>Linux / macOS</h3>
+        <div class="code-block">
+          <div class="code-head"><span>Bash</span><button class="copy-button" type="button">复制</button></div>
+          <pre><code>chmod +x ./install-skill.sh
+./install-skill.sh "$HOME/.codex/skills/cndns-resource-skill"</code></pre>
+        </div>
+
+        <h3>手动安装</h3>
+        <p>将整个 <code>skill/cndns-resource-skill</code> 目录复制到智能体客户端的技能目录，并保持目录名为：</p>
+        <div class="code-block">
+          <div class="code-head"><span>text</span><button class="copy-button" type="button">复制</button></div>
+          <pre><code>cndns-resource-skill</code></pre>
+        </div>
+
+        <h3>调用示例</h3>
+        <p>客户端加载 <code>SKILL.md</code> 后，可以使用自然语言调用：</p>
+        <div class="code-block">
+          <div class="code-head"><span>Prompt</span><button class="copy-button" type="button">复制</button></div>
+          <pre><code>使用 $cndns-resource-skill 查询域名 example.com 的 DNS 解析记录。</code></pre>
+        </div>
+        <p>也可以直接使用 Skill 自带的独立 CLI：</p>
+        <div class="code-block">
+          <div class="code-head"><span>PowerShell</span><button class="copy-button" type="button">复制</button></div>
+          <pre><code>Set-Location ".\skill\cndns-resource-skill"
+node ".\scripts\cndns_resource_skill.mjs" categories
+node ".\scripts\cndns_resource_skill.mjs" search "解析列表" --category "域名"
+node ".\scripts\cndns_resource_skill.mjs" show 55</code></pre>
+        </div>
+      </section>
+
+      <section id="mcp">
+        <h2>安装和使用 MCP</h2>
+        <p>
+          MCP 包名、可执行命令、默认安装目录名称和推荐配置键均为 <code>cndns-resource-mcp</code>。
+        </p>
+
+        <h3>Windows 安装脚本</h3>
+        <p>在 <code>mcp-server</code> 目录执行：</p>
+        <div class="code-block">
+          <div class="code-head"><span>PowerShell</span><button class="copy-button" type="button">复制</button></div>
+          <pre><code>powershell -ExecutionPolicy Bypass -File ".\install.ps1"</code></pre>
+        </div>
+        <p>默认安装到：</p>
+        <div class="code-block">
+          <div class="code-head"><span>text</span><button class="copy-button" type="button">复制</button></div>
+          <pre><code>%LOCALAPPDATA%\Programs\cndns-resource-mcp</code></pre>
+        </div>
+        <p>安装脚本会复制服务、执行 Node 语法检查，并生成当前机器可直接使用的配置：</p>
+        <div class="code-block">
+          <div class="code-head"><span>text</span><button class="copy-button" type="button">复制</button></div>
+          <pre><code>%LOCALAPPDATA%\Programs\cndns-resource-mcp\cndns-resource-mcp.generated.json</code></pre>
+        </div>
+        <p>如需合并到已有的标准 <code>mcpServers</code> JSON 配置：</p>
+        <div class="code-block">
+          <div class="code-head"><span>PowerShell</span><button class="copy-button" type="button">复制</button></div>
+          <pre><code>powershell -ExecutionPolicy Bypass -File ".\install.ps1" `
+  -ClientConfigPath "&lt;客户端的标准 JSON 配置文件&gt;"</code></pre>
+        </div>
+        <p>脚本会在修改前创建时间戳备份。</p>
+
+        <h3>Linux / macOS</h3>
+        <div class="code-block">
+          <div class="code-head"><span>Bash</span><button class="copy-button" type="button">复制</button></div>
+          <pre><code>chmod +x ./install.sh
+./install.sh</code></pre>
+        </div>
+        <p>默认安装到 <code>$HOME/.local/share/cndns-resource-mcp</code>。也可合并到标准 JSON 配置：</p>
+        <div class="code-block">
+          <div class="code-head"><span>Bash</span><button class="copy-button" type="button">复制</button></div>
+          <pre><code>./install.sh "$HOME/.local/share/cndns-resource-mcp" "$HOME/.config/example-agent/mcp.json"</code></pre>
+        </div>
+
+        <h3>npm 安装与手动配置</h3>
+        <div class="code-block">
+          <div class="code-head"><span>Bash</span><button class="copy-button" type="button">复制</button></div>
+          <pre><code>npm install -g .
+cndns-resource-mcp</code></pre>
+        </div>
+        <div class="code-block">
+          <div class="code-head"><span>JSON</span><button class="copy-button" type="button">复制</button></div>
+          <pre><code>{
+  "mcpServers": {
+    "cndns-resource-mcp": {
+      "command": "node",
+      "args": [
+        "bin/cndns-resource-mcp.mjs"
+      ],
+      "env": {}
+    }
+  }
+}</code></pre>
+        </div>
+        <p>
+          上述相对路径以 <code>mcp-server</code> 目录为基准。如果客户端不能解析相对入口，建议使用安装脚本生成的机器配置。
+          仓库还提供 <a href="mcp-server/examples/vscode-mcp.json">VS Code</a>、
+          <a href="mcp-server/examples/codex-config.toml">Codex TOML</a> 和
+          <a href="mcp-server/examples/claude-desktop-cursor-cline.json">通用 mcpServers JSON</a> 示例。
+        </p>
+
+        <h3>凭据配置</h3>
+        <div class="code-block">
+          <div class="code-head"><span>JSON</span><button class="copy-button" type="button">复制</button></div>
+          <pre><code>{
+  "env": {
+    "CNDNS_RESOURCE_USERNAME": "&lt;your-api-username&gt;",
+    "CNDNS_RESOURCE_API_PASSWORD": "&lt;your-api-management-password&gt;",
+    "CNDNS_RESOURCE_EMAIL": "&lt;your-account-email&gt;"
+  }
+}</code></pre>
+        </div>
+        <p>
+          保留空 <code>env</code> 时，MCP 服务会在首次需要鉴权时询问使用者。客户端支持 <code>elicitation</code> 时直接发起表单；
+          不支持时，工具返回 <code>AUTH_REQUIRED</code>，由智能体询问后调用 <code>cndns_resource_configure_credentials</code>。
+        </p>
+      </section>
+
+      <section id="tools">
+        <h2>MCP 工具</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>工具</th><th>用途</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>cndns_resource_list_categories</code></td><td>列出 26 个产品分类与接口数量</td></tr>
+              <tr><td><code>cndns_resource_search_apis</code></td><td>按关键词或分类搜索接口</td></tr>
+              <tr><td><code>cndns_resource_get_api</code></td><td>查看参数、返回码、示例、备注和风险类型</td></tr>
+              <tr><td><code>cndns_resource_call_api</code></td><td>调用目录中的接口；写入型接口需 <code>confirmed=true</code></td></tr>
+              <tr><td><code>cndns_resource_auth_status</code></td><td>查看凭据是否完整，不返回秘密</td></tr>
+              <tr><td><code>cndns_resource_configure_credentials</code></td><td>在当前服务进程内存中设置凭据</td></tr>
+              <tr><td><code>cndns_resource_clear_credentials</code></td><td>清除当前进程内存中的凭据</td></tr>
+              <tr><td><code>cndns_resource_verify_credentials</code></td><td>调用 <code>/checkapi.aspx</code> 验证凭据、IP 和权限</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="examples">
+        <h2>使用示例</h2>
+        <h3>查询类操作</h3>
+        <div class="code-block">
+          <div class="code-head"><span>Skill Prompt</span><button class="copy-button" type="button">复制</button></div>
+          <pre><code>使用 $cndns-resource-skill 先查看“解析列表”接口的参数，然后查询 example.com 的解析记录。</code></pre>
+        </div>
+        <div class="code-block">
+          <div class="code-head"><span>MCP Prompt</span><button class="copy-button" type="button">复制</button></div>
+          <pre><code>先用 cndns_resource_search_apis 和 cndns_resource_get_api 核对“解析列表”，
+确认参数后调用该接口查询 example.com。</code></pre>
+        </div>
+        <div class="code-block">
+          <div class="code-head"><span>Skill CLI</span><button class="copy-button" type="button">复制</button></div>
+          <pre><code>Set-Location ".\skill\cndns-resource-skill"
+node ".\scripts\cndns_resource_skill.mjs" call 55 `
+  --params '{"domainname":"example.com"}'</code></pre>
+        </div>
+
+        <h3>写入类操作</h3>
+        <p>
+          新增 DNS 解析、修改密码、续费、购买、删除、重启等接口被视为 <code>write</code> 操作。调用方必须先向使用者说明接口、目标、关键参数、费用和业务影响，取得明确确认后才可传
+          <code>confirmed=true</code> 或添加 <code>--confirmed</code>。
+        </p>
+        <div class="code-block">
+          <div class="code-head"><span>Skill CLI</span><button class="copy-button" type="button">复制</button></div>
+          <pre><code>Set-Location ".\skill\cndns-resource-skill"
+node ".\scripts\cndns_resource_skill.mjs" call 56 `
+  --params '{"domainname":"example.com","rec_item":"www","rec_type":"A","rec_level":"10","rec_value":"127.0.0.1","rec_ttl":"28800"}' `
+  --confirmed</code></pre>
+        </div>
+        <div class="callout caution">
+          <strong>高风险操作提醒</strong>
+          购买、续费、升级、删除、重启、改密、提交实名资料等操作可能影响真实生产资源或产生费用。AI 不得把未经确认的猜测当作使用者授权。
+        </div>
+      </section>
+
+      <section id="security">
+        <h2>鉴权与安全设计</h2>
+        <ul>
+          <li>凭据只通过环境变量、MCP 内存配置或支持 <code>elicitation</code> 的客户端表单传递；</li>
+          <li>Skill 与 MCP 均不内置、不打印完整凭据、不把校验串写入文档或日志；</li>
+          <li>鉴权接口默认使用 <code>POST application/x-www-form-urlencoded</code>，避免校验串进入 URL；</li>
+          <li>MCP 调用只允许使用目录中已有的 endpoint，不接受任意 URL；</li>
+          <li>HTTP 重定向默认阻止，避免凭据被转发到非目录来源；</li>
+          <li>响应中的 <code>matchedResultCodes</code> 会匹配接口文档中的业务返回码；</li>
+          <li>写入型操作具有独立确认门槛；</li>
+          <li><code>cndns_resource_clear_credentials</code> 可清除 MCP 进程内存凭据，但不会修改客户端 <code>env</code>。</li>
+        </ul>
+      </section>
+
+      <section id="catalog">
+        <h2>接口目录与更新</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>项目</th><th>数量</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>接口文档</td><td>361</td></tr>
+              <tr><td>产品分类</td><td>26</td></tr>
+              <tr><td>可调用端点</td><td>359</td></tr>
+              <tr><td>鉴权接口</td><td>358</td></tr>
+              <tr><td>公开接口</td><td>1</td></tr>
+              <tr><td>保守分类为只读的接口</td><td>140</td></tr>
+              <tr><td>保守分类为写入的接口</td><td>219</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>在 <code>mcp-server</code> 目录执行以下命令可重新抓取并生成接口目录：</p>
+        <div class="code-block">
+          <div class="code-head"><span>Bash</span><button class="copy-button" type="button">复制</button></div>
+          <pre><code>npm run refresh-catalog</code></pre>
+        </div>
+        <p>
+          更新结果位于 <code>mcp-server/data/api-catalog.json</code>，Skill 内嵌目录位于
+          <code>skill/cndns-resource-skill/references/api-catalog.json</code>。维护发布版本时，应确认两份目录来自同一批次并保持内容一致。
+        </p>
+        <div class="callout note">
+          <strong>目录分类说明</strong>
+          只读/写入分类是根据标题和 endpoint 语义做出的保守判断，不构成官方权限说明。条件必填、枚举、业务限制和最终行为必须以接口文档、开放平台规则及实际返回为准。
+        </div>
+      </section>
+
+      <section id="environment">
+        <h2>环境变量</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>环境变量</th><th>必填</th><th>说明</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>CNDNS_RESOURCE_USERNAME</code></td><td>鉴权接口必填</td><td>美橙注册账号或 API 用户名</td></tr>
+              <tr><td><code>CNDNS_RESOURCE_API_PASSWORD</code></td><td>鉴权接口必填</td><td>API 管理处设置的接口密码</td></tr>
+              <tr><td><code>CNDNS_RESOURCE_EMAIL</code></td><td>鉴权接口必填</td><td>账号中用于校验串的邮箱</td></tr>
+              <tr><td><code>CNDNS_RESOURCE_BASE_URL</code></td><td>否</td><td>覆盖默认 <code>https://api.cndns.com</code>，用于代理或模拟测试</td></tr>
+              <tr><td><code>CNDNS_RESOURCE_MAX_RESPONSE_CHARS</code></td><td>否</td><td>响应内容最大返回字符数，默认 <code>200000</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="faq">
+        <h2>常见问题</h2>
+        <details>
+          <summary>为什么提示 AUTH_REQUIRED？</summary>
+          <div>当前进程没有完整的 API 用户名、API 认证密码和用户邮箱。应按提示向使用者询问并配置，不要重复发起无效请求。</div>
+        </details>
+        <details>
+          <summary>为什么返回 10001？</summary>
+          <div>调用方出口 IP 不在 API 管理处配置的授权 IP 列表中。需要由使用者在美橙 API 管理处更新白名单。</div>
+        </details>
+        <details>
+          <summary>为什么返回 10008？</summary>
+          <div>校验串错误。请核对三项凭据是否对应同一账号、是否使用 API 认证密码而非网站登录密码、邮箱是否完全一致、本机时间是否准确，以及 <code>otime</code> 是否为 17 位北京时间。</div>
+        </details>
+        <details>
+          <summary>为什么工具返回 CONFIRMATION_REQUIRED？</summary>
+          <div>所选接口被保守分类为写入型操作。需要先向使用者说明目标、参数、费用和影响，取得明确确认后再重试。</div>
+        </details>
+        <details>
+          <summary>为什么部分字段标为“非必填”，调用仍提示缺少参数？</summary>
+          <div>目录中的 <code>required</code> 主要由文档文字提示推导。部分接口使用二选一、按产品类型必填或动态必填规则，应结合参数表、备注和官方错误信息判断。</div>
+        </details>
+        <details>
+          <summary>MCP 客户端无法解析相对入口路径怎么办？</summary>
+          <div>先运行 Windows 或 Linux/macOS 安装脚本，使用生成的 <code>cndns-resource-mcp.generated.json</code> 配置，或按客户端要求配置仓库中的 MCP 入口。</div>
+        </details>
+      </section>
+
+      <section id="license">
+        <h2>许可证与声明</h2>
+        <p>
+          本项目采用 <a href="LICENSE">Apache License 2.0</a>。Copyright 2026 美橙互联（CNDNS）。
+          许可证允许商业使用、修改、再分发和闭源集成，但要求保留版权、许可证及相关声明，并包含专利授权和商标权保留条款。
+        </p>
+        <p>
+          许可证仅覆盖本仓库中的代码、Skill、MCP 配置和项目文档，不授予美橙互联、CNDNS 名称、商标、Logo 或品牌标识的使用权，也不改变美橙互联官网、控制台、API 管理处和开放平台的准入条件、服务规则或使用条款。
+        </p>
+        <div class="callout important">
+          <strong>官方解释权与业务边界</strong>
+          美橙互联开放平台目前仅面向非直接客户等级的用户使用，后续开放范围以官方实际情况为准。本项目中的接口整理、示例、说明和自动化判断不构成官方承诺。如有与实际业务存在出入的地方，均由美橙互联官方拥有解释权，并以美橙互联官网、控制台、API 管理处和开放平台的正式信息为准。
+        </div>
+        <ul>
+          <li><a href="https://www.cndns.com">美橙互联官网</a></li>
+          <li><a href="https://open.cndns.com">美橙互联开放平台</a></li>
+          <li><a href="https://github.com/cndnsdev/cndns-resource-assistant">GitHub 仓库</a></li>
+          <li><a href="NOTICE">NOTICE 归属与商标声明</a></li>
+        </ul>
+      </section>
+
+      <footer class="footer">
+        <div class="footer-links">
+          <a href="README.md">README</a>
+          <a href="LICENSE">Apache-2.0</a>
+          <a href="NOTICE">NOTICE</a>
+          <a href="https://www.cndns.com">美橙互联官网</a>
+          <a href="https://open.cndns.com">开放平台</a>
+          <a href="https://github.com/cndnsdev/cndns-resource-assistant">GitHub</a>
+        </div>
+        <div>© 2026 美橙互联（CNDNS）· 美橙互联·AI管家（CNDNS Resource Assistant）</div>
+      </footer>
+    </main>
+  </div>
+
+  <a class="top-link" href="#top" aria-label="返回页面顶部" title="返回顶部">↑</a>
+
+  <script>
+    (() => {
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".copy-button");
+        if (!button) return;
+        const code = button.closest(".code-block")?.querySelector("pre code");
+        if (!code) return;
+        try {
+          await navigator.clipboard.writeText(code.textContent);
+          const original = button.textContent;
+          button.textContent = "已复制";
+          window.setTimeout(() => {
+            button.textContent = original;
+          }, 1400);
+        } catch {
+          button.textContent = "复制失败";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -24,6 +24,7 @@
 | Skill 名称 / 安装 ID | `cndns-resource-skill` |
 | MCP 名称 / 安装 ID | `cndns-resource-mcp` |
 | 项目开发者 | 美橙互联（CNDNS） |
+| 静态项目文档与下载页 | [index.html](index.html) |
 | GitHub 仓库 | [cndnsdev/cndns-resource-assistant](https://github.com/cndnsdev/cndns-resource-assistant) |
 | 美橙互联官网 | [https://www.cndns.com](https://www.cndns.com) |
 | 美橙互联开放平台 | [https://open.cndns.com](https://open.cndns.com) |
@@ -67,6 +68,7 @@
 
 ```text
 cndns-resource-assistant/
+├─ index.html                     # 静态项目文档与整包下载页
 ├─ README.md
 ├─ LICENSE                       # Apache License 2.0
 ├─ NOTICE                        # 项目归属与商标边界声明
