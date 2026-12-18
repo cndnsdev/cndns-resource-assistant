@@ -118,9 +118,10 @@
       align-self: start;
       height: 100vh;
       overflow-y: auto;
-      padding: 14px 12px 14px;
+      padding: 11px 10px 12px;
+      border-top: 3px solid var(--accent);
       border-right: 1px solid var(--border);
-      background: var(--bg-elevated);
+      background: var(--bg-subtle);
       scrollbar-width: thin;
     }
 
@@ -128,21 +129,25 @@
       display: grid;
       grid-template-columns: auto minmax(0, 1fr);
       align-items: center;
-      gap: 9px;
-      margin: 0 4px;
-      padding: 3px 0 10px;
-      border-bottom: 1px solid var(--border-muted);
+      gap: 8px;
+      margin: 0 0 9px;
+      padding: 7px 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #ffffff;
       color: var(--text);
+      box-shadow: 0 2px 8px rgba(31, 31, 31, 0.05);
     }
 
     .brand:hover {
+      border-color: #ffd2b1;
       color: var(--text);
       text-decoration: none;
     }
 
     .brand-logo {
       display: block;
-      width: 108px;
+      width: 104px;
       height: auto;
     }
 
@@ -168,53 +173,143 @@
     }
 
     .side-download {
-      display: block;
-      margin: 10px 6px;
-      padding: 7px 11px;
-      border-radius: 4px;
-      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin: 0 0 9px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #ff6800, #ff8126);
       color: #fff;
       font-size: 0.84rem;
       font-weight: 700;
       line-height: 1.4;
       text-align: center;
-      box-shadow: 0 4px 12px rgba(255, 104, 0, 0.22);
+      box-shadow: 0 4px 12px rgba(255, 104, 0, 0.25);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
     }
 
     .side-download:hover {
-      background: var(--accent-hover);
+      background: linear-gradient(135deg, #eb6000, #ff7415);
       color: #fff;
       text-decoration: none;
+      box-shadow: 0 6px 16px rgba(255, 104, 0, 0.3);
+      transform: translateY(-1px);
+    }
+
+    .side-download-icon {
+      width: 16px;
+      height: 16px;
+      flex: 0 0 16px;
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 2;
     }
 
     .nav-title {
-      margin: 10px 7px 4px;
-      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 10px 5px 5px;
+      color: #777777;
       font-size: 0.66rem;
       font-weight: 800;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       line-height: 1.25;
       text-transform: uppercase;
     }
 
+    .nav-title::before {
+      width: 3px;
+      height: 11px;
+      border-radius: 2px;
+      background: var(--accent);
+      content: "";
+    }
+
+    .nav-title::after {
+      height: 1px;
+      flex: 1;
+      background: var(--border);
+      content: "";
+    }
+
     .sidebar nav {
       display: grid;
-      gap: 1px;
+      gap: 2px;
     }
 
     .sidebar nav a {
-      display: block;
-      padding: 3px 8px;
-      border-radius: 5px;
-      color: var(--text);
-      font-size: 0.82rem;
-      line-height: 1.35;
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 26px;
+      padding: 3px 8px 3px 7px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      color: #555555;
+      font-size: 0.81rem;
+      font-weight: 500;
+      line-height: 1.3;
+      transition: color 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .nav-icon {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 18px;
+      color: #999999;
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.8;
+      transition: color 0.16s ease;
     }
 
     .sidebar nav a:hover {
-      background: var(--accent-soft);
-      color: var(--accent-hover);
+      border-color: #ffd8bd;
+      background: #ffffff;
+      color: var(--accent-deep);
       text-decoration: none;
+    }
+
+    .sidebar nav a:hover .nav-icon {
+      color: var(--accent);
+    }
+
+    .sidebar nav a.active {
+      border-color: #ffd2b1;
+      background: linear-gradient(90deg, #fff0e3, #fff8f2);
+      color: var(--accent-deep);
+      font-weight: 700;
+      box-shadow: inset 3px 0 0 var(--accent);
+    }
+
+    .sidebar nav a.active .nav-icon {
+      color: var(--accent);
+    }
+
+    .sidebar nav a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .sidebar nav.external a {
+      min-height: 25px;
+      color: #666666;
+      font-size: 0.79rem;
+    }
+
+    .sidebar nav.external .nav-icon {
+      width: 17px;
+      height: 17px;
+      flex-basis: 17px;
+      color: #8d8d8d;
     }
 
     .main {
@@ -677,21 +772,38 @@
         position: static;
         width: 100%;
         height: auto;
-        padding: 14px 18px;
+        padding: 11px 18px 13px;
+        border-top: 3px solid var(--accent);
         border-right: 0;
         border-bottom: 1px solid var(--border);
+        background: #ffffff;
+      }
+
+      .brand {
+        width: fit-content;
+        min-width: 230px;
+        margin-bottom: 8px;
       }
 
       .sidebar nav {
         display: flex;
-        gap: 5px;
+        gap: 6px;
         overflow-x: auto;
-        padding-bottom: 4px;
+        padding: 1px 1px 5px;
       }
 
       .sidebar nav a {
         flex: 0 0 auto;
+        min-height: 30px;
+        padding: 5px 9px;
+        border-color: var(--border);
+        background: var(--bg-elevated);
         white-space: nowrap;
+      }
+
+      .sidebar nav.external a {
+        min-height: 29px;
+        font-size: 0.78rem;
       }
 
       .nav-title {
@@ -714,7 +826,12 @@
       }
 
       .brand {
-        padding-bottom: 6px;
+        margin-bottom: 6px;
+        padding: 5px 7px;
+      }
+
+      .brand-logo {
+        width: 99px;
       }
 
       .brand-copy small {
@@ -723,17 +840,34 @@
 
       .side-download {
         margin-bottom: 6px;
-        padding: 5px 9px;
+        padding: 5px 8px;
       }
 
       .nav-title {
-        margin-top: 7px;
+        margin: 7px 5px 3px;
+      }
+
+      .sidebar nav {
+        gap: 1px;
       }
 
       .sidebar nav a {
-        padding-top: 2px;
-        padding-bottom: 2px;
-        font-size: 0.78rem;
+        min-height: 23px;
+        gap: 7px;
+        padding: 2px 7px;
+        font-size: 0.77rem;
+      }
+
+      .sidebar nav.external a {
+        min-height: 23px;
+        font-size: 0.76rem;
+      }
+
+      .nav-icon,
+      .sidebar nav.external .nav-icon {
+        width: 16px;
+        height: 16px;
+        flex-basis: 16px;
       }
     }
 
@@ -788,6 +922,103 @@
   </style>
 </head>
 <body id="top">
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+    <symbol id="icon-home" viewBox="0 0 24 24">
+      <path d="M3 10.5 12 3l9 7.5"/>
+      <path d="M5 9.5V21h14V9.5"/>
+      <path d="M9 21v-7h6v7"/>
+    </symbol>
+    <symbol id="icon-building" viewBox="0 0 24 24">
+      <path d="M4 21V6l8-3v18"/>
+      <path d="M12 10h8v11"/>
+      <path d="M7 8h2M7 12h2M7 16h2M15 14h2M15 17h2"/>
+      <path d="M2 21h20"/>
+    </symbol>
+    <symbol id="icon-sparkles" viewBox="0 0 24 24">
+      <path d="m12 3 1.4 4.1L17.5 8.5l-4.1 1.4L12 14l-1.4-4.1L6.5 8.5l4.1-1.4L12 3Z"/>
+      <path d="m19 15 .7 2.3L22 18l-2.3.7L19 21l-.7-2.3L16 18l2.3-.7L19 15Z"/>
+    </symbol>
+    <symbol id="icon-shield" viewBox="0 0 24 24">
+      <path d="M12 3 5 6v5c0 4.5 2.9 8.3 7 10 4.1-1.7 7-5.5 7-10V6l-7-3Z"/>
+      <path d="m9 12 2 2 4-4"/>
+    </symbol>
+    <symbol id="icon-folder" viewBox="0 0 24 24">
+      <path d="M3 6h7l2 2h9v11H3V6Z"/>
+      <path d="M3 10h19"/>
+      <path d="M8 14h3M8 17h6"/>
+    </symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24">
+      <path d="M12 3v12"/>
+      <path d="m7 10 5 5 5-5"/>
+      <path d="M5 21h14"/>
+    </symbol>
+    <symbol id="icon-skill" viewBox="0 0 24 24">
+      <path d="M5 4h6v4a2 2 0 1 0 4 0V4h4v6h-2a2 2 0 1 0 0 4h2v6h-6v-2a2 2 0 1 0-4 0v2H5v-6h2a2 2 0 1 0 0-4H5V4Z"/>
+    </symbol>
+    <symbol id="icon-server" viewBox="0 0 24 24">
+      <rect x="4" y="4" width="16" height="6" rx="2"/>
+      <rect x="4" y="14" width="16" height="6" rx="2"/>
+      <path d="M8 7h.01M8 17h.01M16 7h.01M16 17h.01"/>
+    </symbol>
+    <symbol id="icon-tools" viewBox="0 0 24 24">
+      <path d="M14.7 6.3a4 4 0 0 0-5 5L4 17l3 3 5.7-5.7a4 4 0 0 0 5-5l-2.5 2.5-2.8-.7-.7-2.8 2-2Z"/>
+    </symbol>
+    <symbol id="icon-terminal" viewBox="0 0 24 24">
+      <path d="m4 6 5 5-5 5"/>
+      <path d="M12 18h8"/>
+      <rect x="2" y="3" width="20" height="18" rx="3"/>
+    </symbol>
+    <symbol id="icon-lock" viewBox="0 0 24 24">
+      <rect x="4" y="10" width="16" height="11" rx="2"/>
+      <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+      <path d="M12 14v3"/>
+    </symbol>
+    <symbol id="icon-database" viewBox="0 0 24 24">
+      <ellipse cx="12" cy="5" rx="8" ry="3"/>
+      <path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/>
+      <path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>
+    </symbol>
+    <symbol id="icon-sliders" viewBox="0 0 24 24">
+      <path d="M4 6h8M16 6h4M4 12h3M11 12h9M4 18h10M18 18h2"/>
+      <circle cx="14" cy="6" r="2"/>
+      <circle cx="9" cy="12" r="2"/>
+      <circle cx="16" cy="18" r="2"/>
+    </symbol>
+    <symbol id="icon-help" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M9.8 9a2.4 2.4 0 1 1 4 1.9c-.9.5-1.8 1.1-1.8 2.6"/>
+      <path d="M12 17h.01"/>
+    </symbol>
+    <symbol id="icon-file-check" viewBox="0 0 24 24">
+      <path d="M6 3h8l4 4v14H6V3Z"/>
+      <path d="M14 3v4h4"/>
+      <path d="m9 15 2 2 4-4"/>
+    </symbol>
+    <symbol id="icon-book" viewBox="0 0 24 24">
+      <path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1V5Z"/>
+      <path d="M12 6v14"/>
+    </symbol>
+    <symbol id="icon-badge" viewBox="0 0 24 24">
+      <circle cx="12" cy="8" r="4"/>
+      <path d="m9 11-1 10 4-2 4 2-1-10"/>
+    </symbol>
+    <symbol id="icon-info" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M12 11v6M12 7h.01"/>
+    </symbol>
+    <symbol id="icon-globe" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>
+    </symbol>
+    <symbol id="icon-cloud" viewBox="0 0 24 24">
+      <path d="M7 18h10a4 4 0 0 0 .7-7.9A6 6 0 0 0 6.1 9 4.5 4.5 0 0 0 7 18Z"/>
+      <path d="m10 13-2 2 2 2M14 13l2 2-2 2"/>
+    </symbol>
+    <symbol id="icon-code" viewBox="0 0 24 24">
+      <path d="m8 9-3 3 3 3M16 9l3 3-3 3M14 5l-4 14"/>
+    </symbol>
+  </svg>
+
   <div class="layout">
     <aside class="sidebar" aria-label="文档导航">
       <a class="brand" href="#top" aria-label="美橙互联·AI管家首页">
@@ -797,33 +1028,36 @@
           <small>CNDNS Resource Assistant</small>
         </span>
       </a>
-      <a class="side-download" href="https://github.com/cndnsdev/cndns-resource-assistant/archive/refs/heads/main.zip">下载完整项目 ZIP</a>
-      <div class="nav-title">项目文档</div>
-      <nav>
-        <a href="#overview">项目概览</a>
-        <a href="#cndns">关于美橙互联</a>
-        <a href="#features">功能用途</a>
-        <a href="#requirements">使用前准备</a>
-        <a href="#structure">仓库结构</a>
-        <a href="#download">整包下载</a>
-        <a href="#skill">安装 Skill</a>
-        <a href="#mcp">安装 MCP</a>
-        <a href="#tools">MCP 工具</a>
-        <a href="#examples">使用示例</a>
-        <a href="#security">鉴权与安全</a>
-        <a href="#catalog">接口目录</a>
-        <a href="#environment">环境变量</a>
-        <a href="#faq">常见问题</a>
-        <a href="#license">许可证与声明</a>
+      <a class="side-download" href="https://github.com/cndnsdev/cndns-resource-assistant/archive/refs/heads/main.zip">
+        <svg class="side-download-icon" aria-hidden="true"><use href="#icon-download"></use></svg>
+        <span>下载完整项目 ZIP</span>
+      </a>
+      <div class="nav-title"><span>项目文档</span></div>
+      <nav class="nav-list" aria-label="项目文档">
+        <a href="#overview"><svg class="nav-icon" aria-hidden="true"><use href="#icon-home"></use></svg><span>项目概览</span></a>
+        <a href="#cndns"><svg class="nav-icon" aria-hidden="true"><use href="#icon-building"></use></svg><span>关于美橙互联</span></a>
+        <a href="#features"><svg class="nav-icon" aria-hidden="true"><use href="#icon-sparkles"></use></svg><span>功能用途</span></a>
+        <a href="#requirements"><svg class="nav-icon" aria-hidden="true"><use href="#icon-shield"></use></svg><span>使用前准备</span></a>
+        <a href="#structure"><svg class="nav-icon" aria-hidden="true"><use href="#icon-folder"></use></svg><span>仓库结构</span></a>
+        <a href="#download"><svg class="nav-icon" aria-hidden="true"><use href="#icon-download"></use></svg><span>整包下载</span></a>
+        <a href="#skill"><svg class="nav-icon" aria-hidden="true"><use href="#icon-skill"></use></svg><span>安装 Skill</span></a>
+        <a href="#mcp"><svg class="nav-icon" aria-hidden="true"><use href="#icon-server"></use></svg><span>安装 MCP</span></a>
+        <a href="#tools"><svg class="nav-icon" aria-hidden="true"><use href="#icon-tools"></use></svg><span>MCP 工具</span></a>
+        <a href="#examples"><svg class="nav-icon" aria-hidden="true"><use href="#icon-terminal"></use></svg><span>使用示例</span></a>
+        <a href="#security"><svg class="nav-icon" aria-hidden="true"><use href="#icon-lock"></use></svg><span>鉴权与安全</span></a>
+        <a href="#catalog"><svg class="nav-icon" aria-hidden="true"><use href="#icon-database"></use></svg><span>接口目录</span></a>
+        <a href="#environment"><svg class="nav-icon" aria-hidden="true"><use href="#icon-sliders"></use></svg><span>环境变量</span></a>
+        <a href="#faq"><svg class="nav-icon" aria-hidden="true"><use href="#icon-help"></use></svg><span>常见问题</span></a>
+        <a href="#license"><svg class="nav-icon" aria-hidden="true"><use href="#icon-file-check"></use></svg><span>许可证与声明</span></a>
       </nav>
-      <div class="nav-title">相关链接</div>
-      <nav>
-        <a href="README.md">README 源文档</a>
-        <a href="LICENSE">Apache-2.0 许可证</a>
-        <a href="NOTICE">NOTICE 归属声明</a>
-        <a href="https://www.cndns.com">美橙互联官网</a>
-        <a href="https://open.cndns.com">开放平台</a>
-        <a href="https://github.com/cndnsdev/cndns-resource-assistant">GitHub 仓库</a>
+      <div class="nav-title"><span>相关链接</span></div>
+      <nav class="nav-list external" aria-label="相关链接">
+        <a href="README.md"><svg class="nav-icon" aria-hidden="true"><use href="#icon-book"></use></svg><span>README 源文档</span></a>
+        <a href="LICENSE"><svg class="nav-icon" aria-hidden="true"><use href="#icon-badge"></use></svg><span>Apache-2.0 许可证</span></a>
+        <a href="NOTICE"><svg class="nav-icon" aria-hidden="true"><use href="#icon-info"></use></svg><span>NOTICE 归属声明</span></a>
+        <a href="https://www.cndns.com" target="_blank" rel="noopener noreferrer"><svg class="nav-icon" aria-hidden="true"><use href="#icon-globe"></use></svg><span>美橙互联官网</span></a>
+        <a href="https://open.cndns.com" target="_blank" rel="noopener noreferrer"><svg class="nav-icon" aria-hidden="true"><use href="#icon-cloud"></use></svg><span>开放平台</span></a>
+        <a href="https://github.com/cndnsdev/cndns-resource-assistant" target="_blank" rel="noopener noreferrer"><svg class="nav-icon" aria-hidden="true"><use href="#icon-code"></use></svg><span>GitHub 仓库</span></a>
       </nav>
     </aside>
 
@@ -1402,6 +1636,54 @@ node ".\scripts\cndns_resource_skill.mjs" call 56 `
           button.textContent = "复制失败";
         }
       });
+
+      const sectionLinks = [
+        ...document.querySelectorAll('.sidebar nav a[href^="#"]'),
+      ];
+      const sections = sectionLinks
+        .map((link) => document.querySelector(link.getAttribute("href")))
+        .filter(Boolean);
+
+      const setActiveSection = (activeId) => {
+        sectionLinks.forEach((link) => {
+          const isActive = link.getAttribute("href") === `#${activeId}`;
+          link.classList.toggle("active", isActive);
+          if (isActive) link.setAttribute("aria-current", "location");
+          else link.removeAttribute("aria-current");
+        });
+      };
+
+      const updateActiveSection = () => {
+        if (!sections.length) return;
+        const marker = window.scrollY + 120;
+        let active = sections[0];
+
+        for (const section of sections) {
+          const top = section.getBoundingClientRect().top + window.scrollY;
+          if (top <= marker) active = section;
+        }
+
+        const atPageBottom =
+          window.innerHeight + window.scrollY >=
+          document.documentElement.scrollHeight - 4;
+        if (atPageBottom) active = sections[sections.length - 1];
+        setActiveSection(active.id);
+      };
+
+      let scrollFrame = 0;
+      window.addEventListener(
+        "scroll",
+        () => {
+          if (scrollFrame) return;
+          scrollFrame = window.requestAnimationFrame(() => {
+            scrollFrame = 0;
+            updateActiveSection();
+          });
+        },
+        { passive: true },
+      );
+      window.addEventListener("resize", updateActiveSection);
+      window.requestAnimationFrame(updateActiveSection);
     })();
   </script>
 </body>
