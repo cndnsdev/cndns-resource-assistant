@@ -22,7 +22,7 @@ mkdir -p "$INSTALL_DIR"
 INSTALL_DIR="$(cd "$INSTALL_DIR" && pwd)"
 
 if [ "$INSTALL_DIR" != "$SOURCE_DIR" ]; then
-  for item in bin src data scripts examples test package.json README.md mcp-config.example.json install.ps1 install.sh; do
+  for item in bin src data scripts examples test package.json README.md LICENSE NOTICE mcp-config.example.json install.ps1 install.sh; do
     if [ -e "$SOURCE_DIR/$item" ]; then
       cp -R "$SOURCE_DIR/$item" "$INSTALL_DIR/"
     fi

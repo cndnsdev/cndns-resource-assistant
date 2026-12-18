@@ -19,6 +19,7 @@ metadata:
 - `references/api-catalog.json`：离线目录。只通过脚本访问，不要整文件读入上下文。
 - `references/authentication.md`：校验串算法、环境变量和常见鉴权错误。
 - `references/operations.md`：风险分级、变更确认和典型操作流程。
+- `LICENSE`、`NOTICE`：Apache License 2.0 许可证与归属声明。
 
 运行环境只需 Node.js 18 或更高版本，无第三方依赖。以下命令均以本 `SKILL.md` 所在目录为当前目录，使用相对路径。
 
@@ -94,3 +95,7 @@ node ".\scripts\cndns_resource_skill.mjs" call 56 --params '{"domainname":"examp
 - `public: true` 的接口不需要凭据；当前目录中域名查询使用文档指定的 `http://dmcheck.cndns.com/check.aspx`。
 - 对多条件必填、二选一或动态必填参数，结合 `parameterTables` 与 `notes` 判断；不要机械地只补 `required: true` 的字段。
 - 发生 `10001` 时提示检查 API 管理处 IP 白名单；`10002`/`10003`/`10004` 指向 API 有效期、待审或禁用的状态；`10008` 指向校验串/三项凭据不一致。详见鉴权参考。
+
+## 许可证
+
+本项目采用 Apache License 2.0。许可证不授予美橙互联、CNDNS 名称或商标的使用权，也不改变开放平台服务规则。

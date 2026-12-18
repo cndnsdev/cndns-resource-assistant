@@ -37,7 +37,7 @@ if (Test-Path -LiteralPath $targetDir) {
     New-Item -ItemType Directory -Path $targetDir | Out-Null
 }
 
-foreach ($item in @('SKILL.md', 'agents', 'scripts', 'references')) {
+foreach ($item in @('SKILL.md', 'LICENSE', 'NOTICE', 'agents', 'scripts', 'references')) {
     Copy-Item -LiteralPath (Join-Path $sourceDir $item) -Destination $targetDir -Recurse -Force
 }
 

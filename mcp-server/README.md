@@ -3,6 +3,7 @@
 ![Package](https://img.shields.io/badge/npm%20package-cndns--resource--mcp-0B5FFF)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D18-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 [![Project](https://img.shields.io/badge/project-cndns--resource--assistant-blue)](https://github.com/cndnsdev/cndns-resource-assistant)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
 `cndns-resource-mcp` 是 **美橙互联·AI管家（CNDNS Resource Assistant）** 的独立 MCP stdio 服务。它不依赖 Skill，可单独为支持 MCP 的智能体提供美橙互联开放平台接口发现、鉴权和调用能力。
 
@@ -164,3 +165,9 @@ npm run refresh-catalog
 - 美橙互联官网：[https://www.cndns.com](https://www.cndns.com)
 - 美橙互联开放平台：[https://open.cndns.com](https://open.cndns.com)
 - GitHub 仓库：[https://github.com/cndnsdev/cndns-resource-assistant](https://github.com/cndnsdev/cndns-resource-assistant)
+
+## 许可证
+
+本包采用 [Apache License 2.0](LICENSE)。Copyright 2026 美橙互联（CNDNS）。
+
+许可证不授予美橙互联或 CNDNS 商标、名称和品牌标识的使用权，也不改变美橙互联开放平台的服务规则。

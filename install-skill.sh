@@ -25,7 +25,7 @@ if [ "$TARGET_DIR" = "$SOURCE_DIR" ]; then
   exit 1
 fi
 
-for item in SKILL.md agents scripts references; do
+for item in SKILL.md LICENSE NOTICE agents scripts references; do
   cp -R "$SOURCE_DIR/$item" "$TARGET_DIR/"
 done
 

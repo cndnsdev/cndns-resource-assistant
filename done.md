@@ -9,6 +9,7 @@
 - GitHub：https://github.com/cndnsdev/cndns-resource-assistant
 - 官网：https://www.cndns.com
 - 开放平台：https://open.cndns.com
+- 许可证：Apache License 2.0
 
 ## 交付内容
 

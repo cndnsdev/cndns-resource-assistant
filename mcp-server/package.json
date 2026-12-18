@@ -16,7 +16,9 @@
     "install.ps1",
     "install.sh",
     "mcp-config.example.json",
-    "README.md"
+    "README.md",
+    "LICENSE",
+    "NOTICE"
   ],
   "scripts": {
     "start": "node ./bin/cndns-resource-mcp.mjs",
@@ -42,5 +44,5 @@
   "engines": {
     "node": ">=18"
   },
-  "license": "UNLICENSED"
+  "license": "Apache-2.0"
 }

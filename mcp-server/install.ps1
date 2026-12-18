@@ -48,7 +48,7 @@ if ($targetDir -ne $sourceDir) {
     }
     $items = @(
         'bin', 'src', 'data', 'scripts', 'examples', 'test',
-        'package.json', 'README.md', 'mcp-config.example.json',
+        'package.json', 'README.md', 'LICENSE', 'NOTICE', 'mcp-config.example.json',
         'install.ps1', 'install.sh'
     )
     foreach ($item in $items) {

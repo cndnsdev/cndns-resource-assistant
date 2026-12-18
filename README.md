@@ -4,6 +4,7 @@
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D18-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 [![MCP](https://img.shields.io/badge/interface-MCP%20stdio-6B46C1)](https://github.com/cndnsdev/cndns-resource-assistant)
 [![AI Generated](https://img.shields.io/badge/content-AI%20generated-7C3AED)](https://github.com/cndnsdev/cndns-resource-assistant)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
 面向 AI 智能体的美橙互联开放平台资源调用项目。项目提供两个相互独立、可单独安装的交付物：**CNDNS Resource Skill** 与 **CNDNS Resource MCP**，用于发现、查询并安全调用美橙互联开放平台 API。
 
@@ -67,12 +68,16 @@
 ```text
 cndns-resource-assistant/
 ├─ README.md
+├─ LICENSE                       # Apache License 2.0
+├─ NOTICE                        # 项目归属与商标边界声明
 ├─ install-skill.ps1              # Windows Skill 安装脚本
 ├─ install-skill.sh               # Linux / macOS Skill 安装脚本
 ├─ done.md                        # 交付摘要
 ├─ skill/
 │  └─ cndns-resource-skill/       # 独立 Skill
 │     ├─ SKILL.md
+│     ├─ LICENSE
+│     ├─ NOTICE
 │     ├─ agents/openai.yaml
 │     ├─ scripts/
 │     │  └─ cndns_resource_skill.mjs
@@ -83,6 +88,8 @@ cndns-resource-assistant/
 └─ mcp-server/                    # 独立 MCP npm 包，名称为 cndns-resource-mcp
    ├─ package.json
    ├─ README.md
+   ├─ LICENSE
+   ├─ NOTICE
    ├─ install.ps1
    ├─ install.sh
    ├─ mcp-config.example.json
@@ -493,4 +500,12 @@ skill/cndns-resource-skill/references/api-catalog.json
 
 美橙互联开放平台目前仅面向非直接客户等级的用户使用，后续开放范围以官方实际情况为准。本项目所有任务均由 AI 自动生成或发布管理，项目中的接口整理、示例、说明和自动化判断不构成官方承诺。如有与实际业务存在出入的地方，均由美橙互联官方拥有解释权，并以美橙互联官网、控制台、API 管理处和开放平台的正式信息为准。
 
-仓库当前未声明开源许可证；公开范围、发布方式及许可证应在同步 GitHub 前由项目方确认。
+## 许可证
+
+本项目采用 [Apache License 2.0](LICENSE)。
+
+Copyright 2026 美橙互联（CNDNS）
+
+Apache-2.0 允许商业使用、修改、再分发和闭源集成，但要求保留版权、许可证及相关声明，并包含明确的专利授权和商标权保留条款。
+
+许可证仅覆盖本仓库中的代码、Skill、MCP 配置和项目文档，不授予美橙互联、CNDNS 名称、商标、Logo 或品牌标识的使用权，也不改变美橙互联官网、控制台、API 管理处和开放平台的准入条件、服务规则或使用条款。开放平台 API 的实际使用仍以美橙互联官方正式信息为准。
